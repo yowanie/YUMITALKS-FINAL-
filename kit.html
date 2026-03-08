@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>YumiTalks Portfolio | ENTREP</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-main: #FFFFE0;        
+  --accent-fdf0ac: #FDF0AC;  
+  --title-brown: #9B6B43;    
+  --desc-box-gold: #FCB810;  
+  --dark-text: #333;
+  --glass: rgba(255, 255, 255, 0.6);
+  --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* CUSTOM SCROLLBAR */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-main); }
+::-webkit-scrollbar-thumb { background: var(--title-brown); border-radius: 10px; }
+
+*{ box-sizing:border-box; font-family:Poppins,sans-serif; margin:0; padding:0; }
+
+body {
+  background: linear-gradient(-45deg, #FFFFE0, #FDF0AC, #FFF8DC, #FFFFE0);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color: var(--dark-text); 
+  overflow-x: hidden;
+  min-height: 100vh;
+  perspective: 1000px;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+nav {
+  display:flex; justify-content:center; gap:15px; flex-wrap: wrap;
+  background: rgba(0, 0, 0, 0.85); padding:15px; position:sticky; top:0; z-index:1000;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+nav button {
+  background:none; border:none; font-weight:600; cursor:pointer;
+  font-size:11px; color: #fff; transition: var(--transition);
+  text-transform: uppercase; letter-spacing: 1.5px; padding: 5px 10px;
+}
+
+nav button:hover { color: var(--desc-box-gold); transform: translateY(-2px); }
+
+section {
+  display:none; padding:40px 20px; 
+  border-radius:30px; margin:30px auto; width: 95%; max-width: 1200px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 30px 60px rgba(155, 107, 67, 0.1);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  section { padding: 60px 50px; border-radius: 40px; margin: 40px auto; }
+  nav button { font-size: 13px; letter-spacing: 2px; }
+}
+
+section:not(#home)::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: -2;
+  transform: scale(1.1);
+}
+
+section:not(#home)::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--glass);
+  backdrop-filter: blur(25px);
+  z-index: -1;
+}
+
+#home { background: var(--glass); backdrop-filter: blur(25px); }
+
+section.active { display:block; animation: reveal 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards; }
+
+@keyframes reveal {
+  0% { opacity: 0; transform: scale(0.9) translateY(40px); filter: blur(10px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+}
+
+/* PARALLAX BRANDING */
+.parallax-container { padding: 10px; display: flex; justify-content: center; perspective: 1000px; }
+.brand-box { 
+  border: 6px solid var(--title-brown); padding: 30px; border-radius: 30px; text-align: center; 
+  background: white; transition: transform 0.1s ease-out; box-shadow: 0 40px 80px rgba(155, 107, 67, 0.1);
+  cursor: pointer; transform-style: preserve-3d; width: 100%;
+}
+
+@media (min-width: 768px) {
+  .brand-box { border: 10px solid var(--title-brown); padding: 60px; border-radius: 50px; max-width: 800px; }
+}
+
+.logo { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 6px solid var(--title-brown); margin: 0 auto; display: block; transform: translateZ(50px); }
+@media (min-width: 768px) { .logo { width: 260px; height: 260px; border-width: 10px; } }
+
+.title { font-family: 'Montserrat', sans-serif; color: var(--title-brown); font-size: clamp(32px, 10vw, 80px); font-weight: 800; transform: translateZ(30px); }
+
+/* GRID LAYOUTS */
+.home-grid { 
+  display: grid; grid-template-columns: 1fr; gap: 30px; 
+  margin-top: 40px; max-width: 1100px; margin-left: auto; margin-right: auto; 
+}
+
+@media (min-width: 1024px) {
+  .home-grid { grid-template-columns: 1.5fr 1fr; gap: 40px; margin-top: 60px; }
+}
+
+.product-display-area { 
+  background-color: white; border-radius: 30px; padding: 15px; 
+  border: 4px solid var(--title-brown); min-height: 400px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden; background-size: cover; z-index: 1;
+}
+
+@media (min-width: 768px) {
+  .product-display-area { border-radius: 40px; padding: 20px; min-height: 580px; }
+}
+
+.nav-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: var(--title-brown); color: white; border: none;
+  width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; z-index: 20;
+}
+.arrow-left { left: 10px; }
+.arrow-right { right: 10px; }
+
+.menu-slider-container { width: 100%; height: auto; min-height: 350px; display: flex; flex-direction: column; align-items: center; }
+@media (min-width: 768px) { .menu-slider-container { height: 500px; } }
+
+#menuTitle { 
+  color: #4B3621; margin-bottom: 20px; font-weight: 800; font-size: clamp(20px, 5vw, 32px); 
+  text-transform: uppercase; text-align: center; z-index: 15;
+}
+
+.menu-page { width: 100%; height: 100%; display: none; align-items: center; justify-content: center; }
+.menu-page.active { display: flex; animation: slideInPage 0.5s ease; }
+.menu-page img { width: 100%; height: 100%; object-fit: contain; border-radius: 15px; border: 8px solid rgba(255, 255, 255, 0.3); }
+
+/* SMALL PRODUCT BOXES ANIMATION */
+.small-boxes-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; }
+@media (min-width: 768px) { .small-boxes-container { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
+
+.small-box {
+  background: white; border: 3px solid var(--title-brown);
+  border-radius: 20px; cursor: pointer; transition: var(--transition); height: 160px; position: relative; overflow: hidden;
+}
+
+.small-box:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(155, 107, 67, 0.3);
+  border-color: var(--desc-box-gold);
+}
+
+/* ADVERTISEMENT ANIMATION */
+.ad-upload-box {
+  background: white;
+  padding: 15px;
+  border-radius: 20px;
+  border: 2px solid transparent;
+  transition: var(--transition);
+  position: relative;
+  z-index: 2;
+  cursor: pointer; /* Added cursor pointer to show it's clickable */
+}
+
+.ad-upload-box:hover {
+  transform: scale(1.05);
+  border-color: var(--title-brown);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+  z-index: 10;
+}
+
+/* PRESENTER OVERLAY */
+#presenterOverlay { 
+  display: none; position: fixed; top:0; left:0; width:100%; height:100%; 
+  background: rgba(0,0,0,0.95); z-index: 2000; backdrop-filter: blur(10px);
+}
+
+.pres-container {
+  width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+}
+
+#presFrame { width: auto; max-width: 100%; max-height: 80vh; border-radius: 20px; border: 5px solid var(--desc-box-gold); background: white; object-fit: contain; }
+#presPDF { width: 100%; height: 80vh; max-width: 1000px; border-radius: 20px; border: 5px solid var(--desc-box-gold); }
+
+/* ABOUT US */
+.info-display-box {
+    background: #fffdf5; padding: 15px; margin-bottom: 20px;
+    border-radius: 15px; border: 2px solid var(--title-brown);
+    font-size: clamp(16px, 4vw, 22px); font-weight: 600; color: var(--title-brown); line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+
+<div id="presenterOverlay">
+    <button onclick="closePresenter()" style="position:absolute;top:20px;right:20px;padding:10px 20px;background:#ff4444;color:white;border:none;border-radius:10px;cursor:pointer;font-weight:bold;z-index:2100;">CLOSE</button>
+    <div class="pres-container">
+        <img id="presFrame" src="">
+        <iframe id="presPDF" src=""></iframe>
+    </div>
+</div>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('documents')">Documents</button>
+<button onclick="show('ads')">Advertisement</button>
+<button onclick="show('selling')">Documentations</button>
+<button onclick="show('about')">About Us</button>
+</nav>
+
+<section id="home" class="active">
+    <div class="parallax-container">
+        <div class="brand-box" id="parallaxBrand">
+            <img id="logo" class="logo" src="" alt="Logo">
+            <h1 class="title">YUMITALKS</h1>
+            <div class="tagline">Talk it out, YumiTalks!</div>
+        </div>
+    </div>
+    
+    <div id="descDisplay" style="background: var(--title-brown); color: #FFF; font-size: clamp(16px, 4vw, 22px); width: 100%; max-width: 900px; margin: 30px auto; padding: 25px; border-radius: 25px; text-align: center; line-height: 1.6;"></div>
+    
+    <div class="home-grid">
+        <div class="product-display-area" id="menuArea">
+            <button class="nav-arrow arrow-left" onclick="changeMenuPage(-1)">&#10094;</button>
+            <button class="nav-arrow arrow-right" onclick="changeMenuPage(1)">&#10095;</button>
+            
+            <div class="menu-slider-container">
+                <h2 id="menuTitle">MENU (Page 1)</h2>
+                <div class="menu-page active" id="menuP1"></div>
+                <div class="menu-page" id="menuP2"></div>
+            </div>
+        </div>
+
+        <div class="small-boxes-container" id="smallBoxList"></div>
+    </div>
+</section>
+
+<section id="documents"><div id="docList"></div></section>
+
+<section id="ads">
+    <h2 style="text-align:center; color:var(--title-brown); margin-bottom:30px; position:relative; z-index:2;">ADVERTISEMENT</h2>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:20px;">
+        <div class="ad-upload-box" onclick="viewFileDirect(STATIC_RESOURCES.ads.vc1)">
+            <strong style="color: var(--title-brown);">Commercial 1</strong>
+            <div id="vc1" style="margin-top:10px;"></div>
+        </div>
+        <div class="ad-upload-box" onclick="viewFileDirect(STATIC_RESOURCES.ads.vc2)">
+            <strong style="color: var(--title-brown);">Commercial 2</strong>
+            <div id="vc2" style="margin-top:10px;"></div>
+        </div>
+        <div class="ad-upload-box" onclick="viewFileDirect(STATIC_RESOURCES.ads.vfb)">
+            <strong style="color: var(--title-brown);">Facebook Page</strong>
+            <div id="vfb" style="margin-top:10px;"></div>
+        </div>
+        <div class="ad-upload-box" onclick="viewFileDirect(STATIC_RESOURCES.ads.vts)">
+            <strong style="color: var(--title-brown);">Teaser</strong>
+            <div id="vts" style="margin-top:10px;"></div>
+        </div>
+    </div>
+</section>
+
+<section id="selling">
+    <h2 style="color: var(--title-brown); margin-bottom: 20px; font-weight: 800;">BEFORE SELLING</h2>
+    <div id="gridBefore" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap:15px; margin-bottom:50px;"></div>
+    
+    <h2 style="color: var(--title-brown); margin-bottom: 20px; font-weight: 800;">ACTUAL SELLING</h2>
+    <div id="gridActual" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap:15px;"></div>
+</section>
+
+<section id="about">
+    <div style="background:white; padding:25px; border-radius:30px; position:relative; z-index:2;">
+        <h2 style="text-align:center; color:var(--title-brown); margin-bottom:25px;">ABOUT US</h2>
+        <a id="gotoFB" href="#" target="_blank" class="fb-btn" style="margin-bottom:25px; font-size: 18px;"><i class="fab fa-facebook"></i> VISIT FACEBOOK PAGE</a>
+        
+        <label style="font-weight: 800; color: var(--title-brown); display: block; margin-bottom: 5px;">GRADE & SECTION</label>
+        <div id="displayGrade" class="info-display-box"></div>
+        
+        <label style="font-weight: 800; color: var(--title-brown); display: block; margin-bottom: 5px;">TEAM MEMBERS</label>
+        <div id="displayMembers" class="info-display-box"></div>
+        
+        <label style="font-weight: 800; color: var(--title-brown); display: block; margin-bottom: 5px;">ADVISER</label>
+        <div id="displayAdviser" class="info-display-box"></div>
+    </div>
+</section>
+
+<script>
+const SECTION_BACKGROUNDS = {
+    documents: "Collage.jpg", ads: "Collage.jpg", selling: "Collage.jpg", about: "Collage.jpg"
+};
+
+const STATIC_RESOURCES = {
+    logo: "4938754b-ec89-4f00-bd7c-6f5c385ed86b.jpg",
+    menu_p1: "34ebac69-012e-4642-bd05-76489005f962.jpg",
+    menu_p2: "3fc0f2ff-d94a-45d9-9855-1f86d5962889.jpg",
+    menu_background: "Collage.jpg", 
+    ads: {
+        vc1: "Commercial 1.png", vc2: "Commercial 2.png", vfb: "FB page.png", vts: "Teaser.png"
+    },
+    docs: [
+        "Business Plan.pdf", "expenses.pdf", "sales record.pdf", "inventory.pdf", 
+        "1st financial.pdf", "2nd financial.pdf", "Survey Result.pdf", 
+        "Business Proposal in Accordance to Survey -compressed.pdf", 
+        "Costing.pdf", "Final Business Proposal.pdf", "Income Generating Project Report.pdf"
+    ],
+    doc_covers: Array(11).fill("4938754b-ec89-4f00-bd7c-6f5c385ed86b.jpg"),
+    before_selling: ["A.jpg", "B.jpg", "C.jpg", "D.jpg", "E.jpg", "F.jpg"],
+    actual_selling: ["I.jpg", "H.jpg", "J.jpg", "G.jpg"],
+    products: [
+        { name: "TAKOYUMS", price: "49.00", img: "0d986ddc-3e61-4130-af59-b8445b78e0fe.jpg" },
+        { name: "BANANAMI", price: "18.00", img: "1764df41-1085-43b0-ad2f-c2662a029706.jpg" },
+        { name: "CAKE POPS - CHOCOLATE", price: "20.00", img: "d5db2e96-f096-4167-87bc-31ea2abafae0.jpg" },
+        { name: "CAKE POPS - STRAWBERRY", price: "25.00", img: "Strawberry Cake Pops.jpg" },
+        { name: "BUKO JUICE", price: "14.00", img: "dbfb694e-38d4-4735-832a-0ae1baabf00c.jpg" }
+    ]
+};
+
+const TEXT_CONTENT = {
+    description: "The business name was inspired by the word “Yummy,” which reflects the delicious delicacies created by the entrepreneurs, and “Talks,” which represents the customers’ freedom to share their thoughts, preferences, and ratings about the product. Together, the name suggests a place where good food and open conversation come together.",
+    facebook_link: "https://www.facebook.com/share/1FtGPKqgXB/",
+    grade_section: "12 - Leonhard Euler",
+    members: "Abedes, Jan Erick\nBustamante, Paolo\nGuanlao, Vjames Leonard\nSiddayao, Alexander\nAnuran, Bianca\nCalungsod, Mikaela\nFelicisimo, Eleesha Leona\nGarra, Kate Ashlee\nGigante, Virgie Angela\nLorenzo, Generose\nMequiabas, Sophia\nRita, Quennie Sarah\nSalazar, Leona",
+    adviser: "Ma'am Willena M. Balala"
+};
+
+let menuPage = 1;
+const docNames = ["BUSINESS PLAN", "EXPENSES", "SALES RECORD", "INVENTORIES", "1ST FINANCIAL REPORT", "2ND FINANCIAL REPORT", "SURVEY FORMS & RESULTS", "Business Proposal in Accordance to Survey", "Costing", "Final Business Proposal", "Income Generating Project Report"];
+
+const brand = document.getElementById('parallaxBrand');
+document.addEventListener('mousemove', (e) => {
+    if (window.innerWidth > 1024) {
+        let x = (window.innerWidth / 2 - e.pageX) / 30;
+        let y = (window.innerHeight / 2 - e.pageY) / 30;
+        brand.style.transform = `rotateY(${-x}deg) rotateX(${y}deg)`;
+    } else {
+        brand.style.transform = "none";
+    }
+});
+
+function show(id){
+    document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function changeMenuPage(dir) {
+    menuPage = (menuPage === 1) ? 2 : 1;
+    document.getElementById('menuP1').style.display = (menuPage === 1) ? 'flex' : 'none';
+    document.getElementById('menuP2').style.display = (menuPage === 2) ? 'flex' : 'none';
+    document.getElementById('menuTitle').innerText = `MENU (Page ${menuPage})`;
+}
+
+function loadPortfolioData() {
+    document.getElementById('descDisplay').innerText = TEXT_CONTENT.description;
+    document.getElementById('displayGrade').innerText = TEXT_CONTENT.grade_section;
+    document.getElementById('displayMembers').innerText = TEXT_CONTENT.members;
+    document.getElementById('displayAdviser').innerText = TEXT_CONTENT.adviser;
+    document.getElementById('gotoFB').href = TEXT_CONTENT.facebook_link;
+    document.getElementById('logo').src = STATIC_RESOURCES.logo;
+    
+    if (STATIC_RESOURCES.menu_background) {
+        document.getElementById('menuArea').style.backgroundImage = `url('${STATIC_RESOURCES.menu_background}')`;
+    }
+
+    for (const [id, src] of Object.entries(SECTION_BACKGROUNDS)) {
+        if(id !== 'home') {
+            const style = document.createElement('style');
+            style.innerHTML = `#${id}::before { background-image: url('${src}'); }`;
+            document.head.appendChild(style);
+        }
+    }
+
+    renderMenuPage(1, STATIC_RESOURCES.menu_p1);
+    renderMenuPage(2, STATIC_RESOURCES.menu_p2);
+
+    const boxList = document.getElementById('smallBoxList');
+    STATIC_RESOURCES.products.forEach((prod) => {
+        const b = document.createElement('div');
+        b.className = 'small-box';
+        b.innerHTML = `<img src="${prod.img}" style="width:100%;height:100%;object-fit:cover;border-radius:18px;"><div style="position:absolute; bottom:0; width:100%; background:rgba(155,107,67,0.9); color:white; font-size:11px; padding:8px; text-align:center;"><strong>${prod.name}</strong><br>₱${prod.price}</div>`;
+        boxList.appendChild(b);
+    });
+
+    const list = document.getElementById('docList');
+    list.innerHTML = `<h2 style="text-align:center; color:var(--title-brown); margin-bottom:30px; position:relative; z-index:2;">OFFICIAL DOCUMENTS</h2>`;
+    docNames.forEach((name, i) => {
+        const div = document.createElement('div');
+        div.style.cssText = "display:flex; justify-content:space-between; flex-wrap:wrap; background:white; padding:15px; margin-bottom:10px; border-radius:15px; align-items:center; gap:10px; position:relative; z-index:2;";
+        div.innerHTML = `
+            <div style="display:flex; align-items:center; gap:15px;">
+                <img src="${STATIC_RESOURCES.doc_covers[i] || STATIC_RESOURCES.logo}" style="width:50px; height:70px; object-fit:cover; border-radius:8px; border:2px solid var(--title-brown);">
+                <strong style="font-size:14px;">${name}</strong>
+            </div>
+            <button onclick="viewFileDirect('${STATIC_RESOURCES.docs[i]}')" style="padding:10px 15px; background:var(--title-brown); color:white; border:none; border-radius:10px; cursor:pointer; flex-grow:1; max-width:100px;">VIEW</button>`;
+        list.appendChild(div);
+    });
+
+    for (const [key, value] of Object.entries(STATIC_RESOURCES.ads)) {
+        document.getElementById(key).innerHTML = `<img src="${value}" style="width:100%; border-radius:15px;">`;
+    }
+
+    const beforeGrid = document.getElementById('gridBefore');
+    STATIC_RESOURCES.before_selling.forEach(img => createStaticBox(beforeGrid, img));
+
+    const actualGrid = document.getElementById('gridActual');
+    STATIC_RESOURCES.actual_selling.forEach(img => createStaticBox(actualGrid, img));
+}
+
+function createStaticBox(container, src) {
+    const box = document.createElement('div');
+    box.className = 'small-box'; 
+    box.style.height="140px";
+    box.innerHTML = `<img src="${src}" style="width:100%;height:100%;object-fit:cover;border-radius:18px;">`;
+    box.onclick = () => viewFileDirect(src);
+    container.appendChild(box);
+}
+
+function renderMenuPage(page, data) {
+    const el = document.getElementById(`menuP${page}`);
+    el.innerHTML = `<img src="${data}">`;
+}
+
+function viewFileDirect(src) {
+    const overlay = document.getElementById('presenterOverlay');
+    const imgFrame = document.getElementById('presFrame');
+    const pdfFrame = document.getElementById('presPDF');
+    overlay.style.display = 'block';
+    if (src.toLowerCase().endsWith('.pdf')) {
+        imgFrame.style.display = 'none';
+        pdfFrame.style.display = 'block';
+        pdfFrame.src = src;
+    } else {
+        pdfFrame.style.display = 'none';
+        imgFrame.style.display = 'block';
+        imgFrame.src = src;
+    }
+}
+
+function closePresenter() { 
+    document.getElementById('presenterOverlay').style.display = 'none'; 
+    document.getElementById('presFrame').src=""; 
+    document.getElementById('presPDF').src=""; 
+}
+
+window.onload = loadPortfolioData;
+</script>
+</body>
+</html>
